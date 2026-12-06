@@ -13,7 +13,7 @@ A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour forma
 
 Run 
 ```
-pip install time-format-converter==0.1.0 
+pip install time-format-converter
 ``` 
 in your terminal 
 
