@@ -20,7 +20,7 @@ in your terminal
 
 ## Documentation
 
-Go to https://pypi.org/project/time-format-converter/0.1.0/
+Go to https://pypi.org/project/time-format-converter/
 
 
 ## Example 

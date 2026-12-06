@@ -1,41 +1,59 @@
 Metadata-Version: 2.4
 Name: time-format-converter
-Version: 0.1.0
+Version: 0.1.1
 Summary: A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.
 Author: Nivedh Govil
 License: MIT
 Project-URL: Homepage, https://github.com/NivedhGovil/time-format-converter
+Project-URL: Documentation, https://github.com/NivedhGovil/time-format-converter/blob/main/docs/usage.md
 Classifier: Programming Language :: Python :: 3
 Classifier: License :: OSI Approved :: MIT License
 Classifier: Operating System :: OS Independent
+Classifier: Development Status :: 4 - Beta
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Classifier: Topic :: Utilities
 Requires-Python: >=3.8
 Description-Content-Type: text/markdown
 License-File: LICENSE
 Dynamic: license-file
 
-# time-format-converter
+# Time-format-converter
 A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.
 
 
-## ✨ Features
+## Features
 
 - **Accurate Edge-Case Handling:** Properly converts `12:00 AM` to `00:00` (midnight) and `12:00 PM` to `12:00` (noon).
 - **Flexible Input Parsing:** Handles single-digit hours (`9:30 AM`), lowercase meridiem indicators (`am`/`pm`), and optional spacing (`02:30PM`).
 - **Seconds Support:** Works seamlessly with both `HH:MM` and `HH:MM:SS` formats.
 - **Zero Dependencies:** Written using standard library features only.
 
-## 🚀 Usage
+## Usage
 
-### Example Input & Output
-
-| 12-Hour Input | 24-Hour Output | Notes |
-| :--- | :--- | :--- |
-| `12:00 AM` | `00:00` | Midnight edge case |
-| `09:15 am` | `09:15` | Morning with lowercase |
-| `12:30 PM` | `12:30` | Noon edge case |
-| `07:45:10 PM` | `19:45:10` | Includes seconds |
+Run 
+```
+pip install time-format-converter
+``` 
+in your terminal 
 
 
+## Documentation
+
+Go to https://pypi.org/project/time-format-converter/0.1.0/
+
+
+## Example 
+
+```python
+from time_format_converter import convert_time
+
+
+print(convert_time("12:00 AM"))     # Output: "00:00"
+print(convert_time("09:15 am"))     # Output: "09:15"
+print(convert_time("12:30 PM"))     # Output: "12:30"
+print(convert_time("07:45:10 PM"))  # Output: "19:45:10" 
+
+```
 
 ## 📄 License
 
