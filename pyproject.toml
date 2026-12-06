@@ -1,0 +1,25 @@
+[build-system] # Which tools required to package the project
+requires = ["setuptools>=61.0"] # Downloads setuptools
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "time-format-converter"
+version = "0.1.0"
+authors = [{name = "Nivedh Govil"},]
+description = "A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 4 - Beta",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+
+]
+
+[project.urls]
+Homepage = "https://github.com/NivedhGovil/time-format-converter"
+Documentation = "https://github.com/NivedhGovil/time-format-converter/blob/main/docs/usage.md"
