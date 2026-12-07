@@ -1,95 +1,61 @@
 # Time-format-converter
-A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.
 
-**Author** : Nivedh Govil  <br> 
+A lightweight Python utility to convert 12-hour (AM/PM) time ranges into 24-hour format.
 
-@https://github.com/NivedhGovil <br> 
-@https://nivedhgovil.vercel.app/ <br> 
+**Author:** Nivedh Govil  
+- GitHub: [https://github.com/NivedhGovil](https://github.com/NivedhGovil)  
+- Portfolio: [https://nivedhgovil.vercel.app/](https://nivedhgovil.vercel.app/)
+
 ## Features
 
+- **Time Range Conversion:** Converts full 12-hour time spans (e.g., `9:00 AM to 5:00 PM`) directly into 24-hour ranges (`09:00 to 17:00`).
 - **Accurate Edge-Case Handling:** Properly converts `12:00 AM` to `00:00` (midnight) and `12:00 PM` to `12:00` (noon).
-- **Flexible Input Parsing:** Handles single-digit hours (`9:30 AM`), lowercase meridiem indicators (`am`/`pm`), and optional spacing (`02:30PM`).
-- **Seconds Support:** Works seamlessly with both `HH:MM` and `HH:MM:SS` formats.
-- **Zero Dependencies:** Written using standard library features only.
-
-## Usage
-
-Run 
-```
-pip install time-format-converter
-``` 
-in your terminal 
-
-
-## Documentation
-
-Go to https://github.com/NivedhGovil/time-format-converter/tree/main/docs
-
-# Usage Guide
-
-`time-format-converter` converts 12-hour (`AM`/`PM`) time strings into 24-hour (`HH:MM` or `HH:MM:SS`) format using Python's standard library.
+- **Flexible Minute Omission:** Supports both `H:MM AM/PM` and shorthand `H AM/PM` formats (e.g., `9 AM to 5 PM` → `09:00 to 17:00`).
+- **Strict Validation:** Raises a `ValueError` for invalid hours, out-of-range minutes, malformed spacing, or lowercase meridiem indicators.
+- **Zero Dependencies:** Built exclusively using Python's standard `re` module.
 
 ## Installation
 
-Install the package from [PyPI](https://pypi.org/project/time-format-converter/): 
+Install the package from [PyPI](https://pypi.org/project/time-format-converter/):
+
+```bash
+pip install time-format-converter 
+```
+
+## Documentation
+For additional details, visit the [docs directory](https://github.com/NivedhGovil/time-format-converter/tree/main/docs)
+
+### Usage Guide
 
 ```
-pip install time-format-converter
+from time_format_converter.converter import convert
+
+# Standard time ranges
+print(convert("9:00 AM to 5:00 PM"))    # Output: "09:00 to 17:00"
+print(convert("9 AM to 5 PM"))          # Output: "09:00 to 17:00"
+print(convert("10:30 PM to 8:50 AM"))   # Output: "22:30 to 08:50"
+
+# Midnight and noon edge cases
+print(convert("12:00 AM to 12:00 PM"))  # Output: "00:00 to 12:00"
+print(convert("12 AM to 12 PM"))
 ```
+<br> 
 
-# Example Use cases: 
-
-## Standard Cases
+### Batch Conversion
 ```python
-from time_format_converter import convert_time
 
-## Basic AM/PM conversion
+from time_format_converter.converter import convert
 
-print(convert_time("09:15 AM"))     # "09:15"
-print(convert_time("07:45 PM"))     # "19:45"
+shifts = [
+    "9:00 AM to 5:00 PM",
+    "12 AM to 8:30 AM",
+    "12:15 PM to 11:45 PM"
+]
 
-## Midnight and noon edge cases
-print(convert_time("12:00 AM"))     # "00:00"
-print(convert_time("12:00 PM"))     # "12:00"
-
-```
-
-## Batch Conversion Example
-```python
-from time_format_converter import convert_time
-
-timestamps = ["12:00 AM", "8:30 am", "12:15 PM", "11:45:00 PM"]
-converted = [convert_time(t) for t in timestamps]
-
+converted = [convert(shift) for shift in shifts]
 print(converted)
-# Output: ['00:00', '08:30', '12:15', '23:45:00']
-
-```
-## Error Handling
-
-```python
-from time_format_converter import convert_time
-
-try:
-    convert_time("15:00 PM")
-except ValueError:
-    print(f"Invalid time format")
-
 ```
 
-
-## Example 
-
-```python
-from time_format_converter import convert_time
-
-
-print(convert_time("12:00 AM"))     # Output: "00:00"
-print(convert_time("09:15 am"))     # Output: "09:15"
-print(convert_time("12:30 PM"))     # Output: "12:30"
-print(convert_time("07:45:10 PM"))  # Output: "19:45:10" 
-
-```
 
 ## 📄 License
 
