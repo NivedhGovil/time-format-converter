@@ -2,7 +2,8 @@
 A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.
 
 **Author** : Nivedh Govil  <br> 
-@https://github.com/NivedhGovil <br>  
+
+@https://github.com/NivedhGovil <br> 
 @https://nivedhgovil.vercel.app/ <br> 
 ## Features
 
