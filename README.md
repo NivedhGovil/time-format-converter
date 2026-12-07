@@ -1,7 +1,9 @@
 # Time-format-converter
 A lightweight utility to convert 12-hour (AM/PM) time strings into 24-hour format.
 
-
+**Author** : Nivedh Govil  <br> 
+@https://github.com/NivedhGovil <br>  
+@https://nivedhgovil.vercel.app/ <br> 
 ## Features
 
 - **Accurate Edge-Case Handling:** Properly converts `12:00 AM` to `00:00` (midnight) and `12:00 PM` to `12:00` (noon).
