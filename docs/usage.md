@@ -12,40 +12,34 @@ pip install time-format-converter
 
 # Example Use cases: 
 
-## Standard Cases
-```python
-from time_format_converter import convert_time
-
-## Basic AM/PM conversion
-
-print(convert_time("09:15 AM"))     # "09:15"
-print(convert_time("07:45 PM"))     # "19:45"
-
-## Midnight and noon edge cases
-print(convert_time("12:00 AM"))     # "00:00"
-print(convert_time("12:00 PM"))     # "12:00"
+### Usage Guide
 
 ```
+from time_format_converter.converter import convert
 
-## Batch Conversion Example
+# Standard time ranges
+print(convert("9:00 AM to 5:00 PM"))    # Output: "09:00 to 17:00"
+print(convert("9 AM to 5 PM"))          # Output: "09:00 to 17:00"
+print(convert("10:30 PM to 8:50 AM"))   # Output: "22:30 to 08:50"
+
+# Midnight and noon edge cases
+print(convert("12:00 AM to 12:00 PM"))  # Output: "00:00 to 12:00"
+print(convert("12 AM to 12 PM"))
+```
+<br> 
+
+### Batch Conversion
 ```python
-from time_format_converter import convert_time
 
-timestamps = ["12:00 AM", "8:30 am", "12:15 PM", "11:45:00 PM"]
-converted = [convert_time(t) for t in timestamps]
+from time_format_converter.converter import convert
 
+shifts = [
+    "9:00 AM to 5:00 PM",
+    "12 AM to 8:30 AM",
+    "12:15 PM to 11:45 PM"
+]
+
+converted = [convert(shift) for shift in shifts]
 print(converted)
-# Output: ['00:00', '08:30', '12:15', '23:45:00']
-
 ```
-## Error Handling
 
-```python
-from time_format_converter import convert_time
-
-try:
-    convert_time("15:00 PM")
-except ValueError:
-    print(f"Invalid time format")
-
-```
